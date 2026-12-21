@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ff">
+<title>HOMTHIN — Smart Fragrance Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+<header class="topbar"><div class="brand-emblem">H</div><div><div class="brand">HOMTHIN</div><div class="brand-sub">SMART FRAGRANCE MAKER</div></div></header>
+<main class="shell">
+<section id="homePage" class="panel hero page">
+ <div class="ornament">✿</div><div class="eyebrow">PERSONAL SCENT EXPERIENCE</div><div class="hero-seal"><span>H</span><small>✦</small></div>
+ <h1>HOMTHIN</h1><h2>Smart Fragrance Maker</h2>
+ <p>ค้นหากลิ่นที่สะท้อนตัวตนของคุณ และสร้างสูตรน้ำหอมเฉพาะตัว</p>
+ <button class="btn primary wide" onclick="showRegister()">เริ่มต้นใช้งาน <span>➜</span></button>
+ <button class="btn outline wide" onclick="showMachine()">สถานะเครื่องผสมน้ำหอม</button>
+ <div class="hero-foot">A SCENT THAT REFLECTS YOU</div>
+</section>
+<section id="registerPage" class="panel page hidden">
+ <div class="eyebrow">WELCOME TO HOMTHIN</div><h2>ข้อมูลผู้ใช้งาน</h2><p>กรอกข้อมูลเพื่อเริ่มสร้างน้ำหอมเฉพาะตัว</p>
+ <label for="userName">ชื่อของคุณ</label><input id="userName" maxlength="100" placeholder="กรอกชื่อของคุณ" autocomplete="name">
+ <label for="userEmail">อีเมล</label><input id="userEmail" type="email" maxlength="254" placeholder="example@email.com" autocomplete="email">
+ <button class="btn primary wide" onclick="register()">ดำเนินการต่อ ➜</button><button class="text-button" onclick="showHome()">ย้อนกลับ</button>
+</section>
+<section id="experiencePage" class="panel page hidden">
+ <div class="eyebrow">CHOOSE YOUR EXPERIENCE</div><h2>Select Your Experience</h2><p>เลือกวิธีค้นหากลิ่นที่เหมาะกับคุณ</p>
+ <div class="experience-grid">
+  <button class="experience-card" onclick="openFacePage()"><span class="experience-icon">◎</span><b>Face Analysis</b><small>เปิดกล้องและถ่ายภาพใบหน้า</small><span class="card-arrow">➜</span></button>
+  <button class="experience-card" onclick="loadQuestions()"><span class="experience-icon">☷</span><b>Questionnaire</b><small>ตอบแบบสอบถามบุคลิกภาพ 20 ข้อ</small><span class="card-arrow">➜</span></button>
+  <button class="experience-card" onclick="openQrPage()"><span class="experience-icon">▦</span><b>Scan QR Code</b><small>ดูประวัติและสูตรน้ำหอมเดิม</small><span class="card-arrow">➜</span></button>
+ </div><button class="text-button" onclick="showHome()">กลับหน้าแรก</button>
+</section>
+<section id="facePage" class="panel page face-panel hidden">
+ <div class="eyebrow">FACE EXPERIENCE</div><h2>Face Analysis</h2>
+ <p>จัดใบหน้าให้อยู่กลางกรอบ แล้วกดถ่ายภาพ หมายเหตุ: เวอร์ชันนี้ทดสอบการเปิดกล้องและบันทึกภาพเท่านั้น ยังไม่มี AI วิเคราะห์ใบหน้า</p>
+ <div class="camera-frame"><video id="faceVideo" autoplay muted playsinline></video><div id="cameraPlaceholder" class="camera-placeholder"><span>◎</span><b>Camera preview</b><small>กด “เปิดกล้อง” และอนุญาตการเข้าถึงกล้อง</small></div></div>
+ <div class="button-row"><button class="btn outline" onclick="startCamera()">เปิดกล้อง</button><button class="btn outline" onclick="stopCamera()">ปิดกล้อง</button><button class="btn primary" onclick="captureFace()">ถ่ายภาพ</button></div>
+ <canvas id="faceCanvas" class="hidden"></canvas><img id="facePreview" class="face-preview hidden" alt="ภาพที่ถ่ายได้">
+ <p id="cameraMessage" class="small-note" aria-live="polite">กล้องต้องใช้งานผ่าน HTTPS เช่น GitHub Pages และต้องอนุญาตสิทธิ์กล้อง</p>
+ <button class="btn primary wide" onclick="createFaceDemoResult()">สร้างสูตรทดลองจากการถ่ายภาพ ➜</button>
+ <button class="text-button" onclick="stopCamera();showExperience()">ย้อนกลับ</button>
+</section>
+<section id="quizPage" class="panel page hidden">
+ <div class="eyebrow">PERSONALITY QUESTIONNAIRE</div><h2>ค้นหากลิ่นที่ใช่สำหรับคุณ</h2><p>เลือกคำตอบที่ตรงกับตัวคุณมากที่สุด ทั้งหมด 20 ข้อ</p>
+ <div class="progress-card"><div><span>ความคืบหน้า</span><b id="quizProgressText">0 / 20 ข้อ</b></div><div class="progress-track"><div id="quizProgressBar"></div></div></div>
+ <div id="questions"></div><button id="submitQuizButton" class="btn primary wide" onclick="submitQuiz()">วิเคราะห์กลิ่นของฉัน ➜</button>
+ <button class="text-button" onclick="showExperience()">ย้อนกลับ</button>
+</section>
+<section id="qrPage" class="panel page hidden">
+ <div class="eyebrow">YOUR FRAGRANCE HISTORY</div><h2>Scan QR Code</h2><p>สแกน QR ของสูตร หรือกรอกรหัสเพื่อเปิดผลลัพธ์ที่บันทึกไว้ในอุปกรณ์นี้</p>
+ <div id="qrReader" class="qr-reader"></div><button id="startQrButton" class="btn outline wide" onclick="startQrScanner()">เปิดกล้องสแกน QR</button><button id="stopQrButton" class="btn outline wide hidden" onclick="stopQrScanner()">ปิดกล้องสแกน</button>
+ <div class="or-divider"><span>หรือกรอกรหัส QR ด้วยตนเอง</span></div><label for="qrInput">รหัส QR Code</label><input id="qrInput" placeholder="เช่น HOMTHIN-XXXXXXXX">
+ <button class="btn primary wide" onclick="lookupQr()">ค้นหาสูตรน้ำหอม ➜</button>
+ <h3>ประวัติบนอุปกรณ์นี้</h3><div id="historyList" class="history-list"></div>
+ <button class="text-button" onclick="stopQrScanner();showExperience()">ย้อนกลับ</button>
+</section>
+<section id="resultPage" class="panel page hidden">
+ <div class="eyebrow">YOUR SIGNATURE SCENT</div><h2>Fragrance Result</h2><p>สูตรน้ำหอมทดลองของคุณ</p>
+ <div class="result-hero"><div class="flower-seal">✿</div><small>YOUR PERSONALIZED SCENT</small><h2 id="personality">Your Signature Scent</h2><p id="personalityDescription"></p><span id="formulaTier" class="tier-pill">Custom Blend</span></div>
+ <h3>Fragrance Formula</h3><div id="formula" class="formula-list"></div>
+ <div class="mix-summary"><div><b>30%</b><small>หัวเชื้อรวม · 3 ml</small></div><div><b>70%</b><small>แอลกอฮอล์ · 7 ml</small></div><div><b>60</b><small>หยดหัวเชื้อรวม</small></div></div>
+ <div class="qr-result"><div><h3>My Fragrance QR</h3><p>บันทึกรหัสนี้ไว้เพื่อเปิดสูตรเดิมบนอุปกรณ์นี้</p><code id="qrTokenText"></code></div><div id="qrGenerated" class="qr-generated"></div></div>
+ <button class="btn primary wide" onclick="saveResult()">บันทึกสูตรนี้ในอุปกรณ์</button><button class="btn outline wide" onclick="printResult()">พิมพ์ / บันทึกผลลัพธ์</button><button class="text-button" onclick="showExperience()">กลับไปเมนูหลัก</button>
+</section>
+<section id="machinePage" class="panel page hidden"><div class="eyebrow">DEVICE MONITOR</div><h2>HOMTHIN Machine</h2><div class="machine-status">โหมดทดลองบน GitHub Pages<br>ยังไม่ได้เชื่อมต่อ ESP32 หรือระบบผลิตจริง</div><button class="btn outline wide" onclick="showMachine()">รีเฟรชสถานะ</button><button class="text-button" onclick="showHome()">กลับหน้าแรก</button></section>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<footer>HOMTHIN · SMART FRAGRANCE MAKER</footer>
+</main>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
